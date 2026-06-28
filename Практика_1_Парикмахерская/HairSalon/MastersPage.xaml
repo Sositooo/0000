@@ -1,0 +1,30 @@
+<Page x:Class="HairSalon.MastersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Мастера">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Мастера" FontSize="20" FontWeight="Bold" Margin="0,0,0,8"/>
+
+        <!-- Список мастеров. Кнопка "Записаться" = запись БЕЗ выбора причёски -->
+        <ListView Grid.Row="1" x:Name="MastersList">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Мастер" Width="380" DisplayMemberBinding="{Binding FullName}"/>
+                    <GridViewColumn Header="" Width="200">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Записаться (без причёски)" Width="180"
+                                        Tag="{Binding}" Click="Book_Click"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Page>

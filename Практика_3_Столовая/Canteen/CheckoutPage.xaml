@@ -1,0 +1,37 @@
+<Page x:Class="Canteen.CheckoutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Оформление">
+    <StackPanel Margin="16" MaxWidth="420" HorizontalAlignment="Left">
+        <TextBlock Text="Оформление заказа" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <!-- Состав и стоимость собранного подноса -->
+        <TextBlock Text="Ваш поднос:" FontWeight="Bold"/>
+        <TextBlock x:Name="TrayText" Margin="0,2,0,8" TextWrapping="Wrap"/>
+        <TextBlock x:Name="TotalText" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <!-- Выбор места: в списке только СВОБОДНЫЕ места -->
+        <TextBlock Text="Свободное место:"/>
+        <ComboBox x:Name="SeatCombo" DisplayMemberPath="Number" Margin="0,2,0,12"/>
+
+        <!-- Способ оплаты -->
+        <TextBlock Text="Способ оплаты:"/>
+        <StackPanel Orientation="Horizontal" Margin="0,2,0,12">
+            <!-- IsChecked у "Наличные" = true по умолчанию -->
+            <RadioButton x:Name="CashRadio" Content="Наличные" IsChecked="True"
+                         Margin="0,0,16,0" Checked="Payment_Changed"/>
+            <RadioButton x:Name="CardRadio" Content="Карта" Checked="Payment_Changed"/>
+        </StackPanel>
+
+        <!-- Блок наличных: виден только при оплате наличными -->
+        <StackPanel x:Name="CashPanel">
+            <TextBlock Text="Внесено:"/>
+            <TextBox x:Name="PaidBox" Margin="0,2,0,8" TextChanged="PaidBox_Changed"/>
+            <!-- Сдача = внесено − стоимость подноса -->
+            <TextBlock x:Name="ChangeText" FontWeight="Bold" Margin="0,0,0,12" Text="Сдача: 0"/>
+        </StackPanel>
+
+        <Button Content="Оформить" Height="36" Click="Confirm_Click"/>
+        <Button Content="Назад" Height="30" Margin="0,8,0,0" Click="Back_Click"/>
+    </StackPanel>
+</Page>

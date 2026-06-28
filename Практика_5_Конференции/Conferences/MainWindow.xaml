@@ -1,0 +1,17 @@
+<Window x:Class="Conferences.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация на конференции" Height="560" Width="820"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Верхняя панель навигации: кнопки переключают страницы во Frame -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
+                    Background="#EEEEEE" Height="44">
+            <Button Content="Конференции"            Width="180" Margin="6" Click="GoConferences_Click"/>
+            <Button Content="Профили и конференции"  Width="200" Margin="6" Click="GoProfiles_Click"/>
+        </StackPanel>
+
+        <!-- Frame — это "экран", куда грузятся страницы (Page) -->
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </DockPanel>
+</Window>

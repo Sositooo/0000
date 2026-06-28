@@ -1,0 +1,42 @@
+<Page x:Class="Hotels.HotelsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Отели">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- заголовок -->
+            <RowDefinition Height="Auto"/>   <!-- строка поиска -->
+            <RowDefinition Height="*"/>      <!-- список отелей -->
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Отели" FontSize="20" FontWeight="Bold"
+                   Margin="0,0,0,8"/>
+
+        <!-- Поисковая строка: фильтр по названию по мере ввода + кнопка -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBox x:Name="SearchBox" Width="320" Height="26"
+                     VerticalContentAlignment="Center"
+                     TextChanged="Search_TextChanged"/>
+            <Button Content="Найти" Width="90" Margin="8,0,0,0" Click="Search_Click"/>
+        </StackPanel>
+
+        <!-- Список отелей. У каждой строки кнопка "Открыть" -->
+        <ListView Grid.Row="2" x:Name="HotelsList">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Отель" Width="260" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Город" Width="160" DisplayMemberBinding="{Binding City}"/>
+                    <GridViewColumn Header="" Width="140">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <!-- Tag хранит сам отель, чтобы открыть его страницу -->
+                                <Button Content="Открыть" Width="120"
+                                        Tag="{Binding}" Click="Open_Click"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Page>

@@ -1,0 +1,15 @@
+# Visual Studio build output
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+
+# Сборки
+*.dll
+*.exe
+*.pdb
+
+# NuGet
+packages/
+*.nupkg

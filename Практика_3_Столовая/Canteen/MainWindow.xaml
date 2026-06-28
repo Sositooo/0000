@@ -1,0 +1,17 @@
+<Window x:Class="Canteen.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Столовая — сборка обеда" Height="560" Width="780"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Верхняя панель навигации: кнопки переключают страницы во Frame -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
+                    Background="#EEEEEE" Height="44">
+            <Button Content="Меню"          Width="180" Margin="6" Click="GoMenu_Click"/>
+            <Button Content="Собрать поднос" Width="180" Margin="6" Click="GoTray_Click"/>
+        </StackPanel>
+
+        <!-- Frame — это "экран", куда грузятся страницы (Page) -->
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </DockPanel>
+</Window>

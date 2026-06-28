@@ -1,0 +1,37 @@
+<Page x:Class="HairSalon.HairstylesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Причёски">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- заголовок + сортировка -->
+            <RowDefinition Height="*"/>      <!-- список причёсок -->
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Причёски" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            <!-- Кнопка сортировки по цене (по заданию ↕) -->
+            <Button x:Name="SortButton" Content="Цена ↕" Width="90" Margin="16,0,0,0"
+                    Click="Sort_Click"/>
+        </StackPanel>
+
+        <!-- Список причёсок. У каждой строки своя кнопка "Записаться" -->
+        <ListView Grid.Row="1" x:Name="HairstylesList">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Причёска" Width="320" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Цена" Width="120" DisplayMemberBinding="{Binding Price}"/>
+                    <GridViewColumn Header="" Width="160">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <!-- Tag хранит саму причёску, чтобы знать на что записываемся -->
+                                <Button Content="Записаться" Width="140"
+                                        Tag="{Binding}" Click="Book_Click"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Page>

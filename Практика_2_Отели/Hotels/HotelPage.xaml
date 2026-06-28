@@ -1,0 +1,74 @@
+<Page x:Class="Hotels.HotelPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Отель">
+    <!-- Прокрутка на случай, если отзывов много -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12">
+
+            <!-- Кнопка назад к списку -->
+            <Button Content="← К списку" Width="100" HorizontalAlignment="Left"
+                    Margin="0,0,0,10" Click="Back_Click"/>
+
+            <!-- Шапка отеля: название, город, описание -->
+            <TextBlock x:Name="NameText" FontSize="22" FontWeight="Bold"/>
+            <TextBlock x:Name="CityText" Foreground="Gray" Margin="0,2,0,0"/>
+            <TextBlock x:Name="DescText" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+            <!-- Средние оценки по отелю -->
+            <TextBlock x:Name="AverageText" FontWeight="Bold" Margin="0,12,0,0"/>
+
+            <!-- Форма нового отзыва: три отдельные оценки 1-5 + текст -->
+            <Border BorderBrush="#CCCCCC" BorderThickness="1" Padding="10" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Оставить отзыв" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <!-- Три оценки в одну строку. ComboBox со значениями 1..5 -->
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Чистота"/>
+                            <ComboBox x:Name="CleanlinessBox" Width="60"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Сервис"/>
+                            <ComboBox x:Name="ServiceBox" Width="60"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Расположение"/>
+                            <ComboBox x:Name="LocationBox" Width="60"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Text="Комментарий" Margin="0,8,0,0"/>
+                    <TextBox x:Name="CommentBox" Height="60" Margin="0,2,0,0"
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+
+                    <Button Content="Отправить отзыв" Width="160" HorizontalAlignment="Left"
+                            Margin="0,8,0,0" Click="Send_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Существующие отзывы -->
+            <TextBlock Text="Отзывы" FontWeight="Bold" Margin="0,14,0,6"/>
+            <ItemsControl x:Name="ReviewsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#EEEEEE" BorderThickness="0,0,0,1" Padding="0,6">
+                            <StackPanel>
+                                <!-- Строка с тремя оценками отзыва -->
+                                <TextBlock>
+                                    <Run Text="Чистота: "/><Run Text="{Binding CleanlinessRating}"/>
+                                    <Run Text="   Сервис: "/><Run Text="{Binding ServiceRating}"/>
+                                    <Run Text="   Расположение: "/><Run Text="{Binding LocationRating}"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding Comment}" TextWrapping="Wrap"
+                                           Foreground="#333333"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,47 @@
+<Page x:Class="Canteen.TrayPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Сборка подноса">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Соберите свой поднос"
+                   FontSize="20" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <!-- По одному ComboBox на каждый тип. Любой можно оставить на "(пропустить)". -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Суп:" VerticalAlignment="Center"/>
+        <ComboBox  Grid.Row="1" Grid.Column="1" x:Name="SoupCombo" Margin="0,4"
+                   DisplayMemberPath="Key" SelectionChanged="Any_Changed"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Второе:" VerticalAlignment="Center"/>
+        <ComboBox  Grid.Row="2" Grid.Column="1" x:Name="MainCombo" Margin="0,4"
+                   DisplayMemberPath="Key" SelectionChanged="Any_Changed"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Салат:" VerticalAlignment="Center"/>
+        <ComboBox  Grid.Row="3" Grid.Column="1" x:Name="SaladCombo" Margin="0,4"
+                   DisplayMemberPath="Key" SelectionChanged="Any_Changed"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Напиток:" VerticalAlignment="Center"/>
+        <ComboBox  Grid.Row="4" Grid.Column="1" x:Name="DrinkCombo" Margin="0,4"
+                   DisplayMemberPath="Key" SelectionChanged="Any_Changed"/>
+
+        <!-- Текущая сумма подноса (обновляется при выборе) -->
+        <TextBlock Grid.Row="5" Grid.ColumnSpan="2" x:Name="TotalText"
+                   FontSize="18" FontWeight="Bold" Margin="0,16,0,12" Text="Итого: 0"/>
+
+        <Button Grid.Row="6" Grid.ColumnSpan="2" Content="Перейти к оплате"
+                Height="36" Click="ToCheckout_Click"/>
+    </Grid>
+</Page>

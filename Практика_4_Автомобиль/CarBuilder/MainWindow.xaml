@@ -1,0 +1,19 @@
+<Window x:Class="CarBuilder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сборка автомобиля" Height="560" Width="820"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Верхняя панель навигации: кнопки переключают страницы во Frame.
+             Видна только после входа (показываем её из LoginPage). -->
+        <StackPanel x:Name="NavPanel" DockPanel.Dock="Top" Orientation="Horizontal"
+                    Background="#EEEEEE" Height="44" Visibility="Collapsed">
+            <Button Content="Сборка авто" Width="160" Margin="6" Click="GoBuild_Click"/>
+            <Button Content="Все сборки"  Width="160" Margin="6" Click="GoBuilds_Click"/>
+            <Button Content="Выход"       Width="120" Margin="6" Click="Logout_Click"/>
+        </StackPanel>
+
+        <!-- Frame — это "экран", куда грузятся страницы (Page) -->
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </DockPanel>
+</Window>

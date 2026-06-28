@@ -1,0 +1,38 @@
+<Page x:Class="Canteen.MenuPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Меню">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- заголовок "Блюда" -->
+            <RowDefinition Height="*"/>      <!-- список блюд -->
+            <RowDefinition Height="Auto"/>   <!-- заголовок "Комбо" -->
+            <RowDefinition Height="Auto"/>   <!-- список комбо -->
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Блюда" FontSize="20" FontWeight="Bold" Margin="0,0,0,8"/>
+
+        <!-- Все блюда. Тип показываем колонкой, чтобы видеть Суп/Второе/Салат/Напиток -->
+        <ListView Grid.Row="1" x:Name="DishesList">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Блюдо" Width="300" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Тип"   Width="150" DisplayMemberBinding="{Binding Type}"/>
+                    <GridViewColumn Header="Цена"  Width="120" DisplayMemberBinding="{Binding Price}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <TextBlock Grid.Row="2" Text="Готовые комбо" FontSize="20" FontWeight="Bold" Margin="0,12,0,8"/>
+
+        <!-- Список готовых комбо -->
+        <ListView Grid.Row="3" x:Name="CombosList" Height="120">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Комбо" Width="450" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Цена"  Width="120" DisplayMemberBinding="{Binding Price}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Page>

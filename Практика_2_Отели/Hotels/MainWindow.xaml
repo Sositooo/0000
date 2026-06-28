@@ -1,0 +1,9 @@
+<Window x:Class="Hotels.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Оценка отелей" Height="560" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <!-- Frame — это "экран", куда грузятся страницы (Page).
+         Старт — со страницы входа (см. MainWindow.xaml.cs). -->
+    <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+</Window>
